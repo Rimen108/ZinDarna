@@ -1,1 +1,127 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+// ========================================
+// ZIN DARNA — GLOBAL DESIGN SYSTEM
+// ========================================
+
+:root {
+  // Brand colors
+  --color-ivory: #F8F6F1;
+  --color-beige: #EAE3D8;
+  --color-sand: #C4B5A1;
+  --color-brown: #705747;
+  --color-charcoal: #292B2A;
+
+  // Interface colors
+  --color-white: #FFFFFF;
+  --color-text: #292B2A;
+  --color-text-light: #74695F;
+  --color-border: #E5DED4;
+
+  // Typography
+  --font-heading: 'Manrope', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  // Layout
+  --container-width: 1240px;
+  --section-spacing: 80px;
+
+  // Effects
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --shadow-soft: 0 8px 30px rgba(41, 43, 42, 0.06);
+}
+
+// ========================================
+// RESET & BASE STYLES
+// ========================================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-ivory);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+// ========================================
+// TYPOGRAPHY
+// ========================================
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--color-charcoal);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+p {
+  color: var(--color-text-light);
+}
+
+// ========================================
+// REUSABLE LAYOUT
+// ========================================
+
+.container {
+  width: min(100% - 48px, var(--container-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-spacing);
+}
+
+// ========================================
+// RESPONSIVE
+// ========================================
+
+@media (max-width: 768px) {
+  :root {
+    --section-spacing: 52px;
+  }
+
+  .container {
+    width: min(100% - 32px, var(--container-width));
+  }
+}

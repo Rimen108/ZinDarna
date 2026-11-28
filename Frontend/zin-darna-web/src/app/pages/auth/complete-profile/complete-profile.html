@@ -1,0 +1,127 @@
+
+<main class="profile-page">
+
+  <section class="profile-card">
+
+    <div class="profile-heading">
+      <span class="eyebrow">WELCOME TO ZIN DARNA</span>
+
+      <h1>Complete your profile</h1>
+
+      <p>
+        Tell us a little about yourself to personalize your experience.
+      </p>
+
+      <span class="account-badge">
+        {{ accountType === 'CLIENT' ? 'CUSTOMER ACCOUNT' : 'SUPPLIER ACCOUNT' }}
+      </span>
+    </div>
+
+    <form #profileForm="ngForm" (ngSubmit)="submitProfile()">
+
+      <div class="form-section">
+        <h2>Personal information</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name</label>
+            <input
+              type="text"
+              name="firstName"
+              [(ngModel)]="profile.firstName"
+              required
+              placeholder="Your first name">
+          </div>
+
+          <div class="form-group">
+            <label>Last name</label>
+            <input
+              type="text"
+              name="lastName"
+              [(ngModel)]="profile.lastName"
+              required
+              placeholder="Your last name">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Phone number</label>
+          <input
+            type="tel"
+            name="phone"
+            [(ngModel)]="profile.phone"
+            required
+            placeholder="+216 XX XXX XXX">
+        </div>
+
+        @if (accountType === 'CLIENT') {
+          <div class="form-group">
+            <label>Address</label>
+            <input
+              type="text"
+              name="address"
+              [(ngModel)]="profile.address"
+              required
+              placeholder="Your address">
+          </div>
+        }
+      </div>
+
+      @if (accountType === 'SUPPLIER') {
+        <div class="form-section">
+          <h2>Business information</h2>
+
+          <div class="form-group">
+            <label>Company name</label>
+            <input
+              type="text"
+              name="companyName"
+              [(ngModel)]="profile.companyName"
+              required
+              placeholder="Your company name">
+          </div>
+
+          <div class="form-group">
+            <label>Business identification number</label>
+            <input
+              type="text"
+              name="businessId"
+              [(ngModel)]="profile.businessId"
+              required
+              placeholder="Your business ID">
+          </div>
+
+          <div class="form-group">
+            <label>Business address</label>
+            <input
+              type="text"
+              name="businessAddress"
+              [(ngModel)]="profile.businessAddress"
+              required
+              placeholder="Your business address">
+          </div>
+        </div>
+      }
+
+      @if (successMessage) {
+        <p class="success-message">{{ successMessage }}</p>
+      }
+
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="profileForm.invalid || loading">
+
+        {{ loading ? 'Saving...' : 'Create my profile' }}
+
+      </button>
+
+    </form>
+
+  </section>
+
+</main>

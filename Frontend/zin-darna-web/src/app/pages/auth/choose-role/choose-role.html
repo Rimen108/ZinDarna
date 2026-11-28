@@ -1,0 +1,101 @@
+
+<main class="choose-role-page">
+
+  <!-- HEADER -->
+  <header class="page-header">
+    <a routerLink="/" class="brand">
+      <span class="brand-name">Zin Darna</span>
+      <span class="brand-tagline">DESIGN YOUR WAY HOME</span>
+    </a>
+  </header>
+
+  <!-- ROLE SECTION -->
+  <section class="role-section">
+
+    <div class="section-heading">
+      <span class="eyebrow">WELCOME TO ZIN DARNA</span>
+
+      <h1>How would you like to join us?</h1>
+
+      <p>
+        Choose the role that best describes you
+        and discover your Zin Darna experience.
+      </p>
+    </div>
+
+    <div class="role-cards">
+
+      <!-- CUSTOMER CARD -->
+      <article class="role-card">
+
+        <div class="role-image client-image"></div>
+
+        <div class="role-content">
+
+          <div class="role-title">
+            <span class="role-number">01</span>
+            <h2>CUSTOMER</h2>
+          </div>
+
+          <h3>I want to furnish my home</h3>
+
+          <p>
+            I'm looking for beautiful furniture and decoration
+            ideas to create a space that reflects my personality.
+          </p>
+
+          <button
+            type="button"
+            class="continue-button"
+            (click)="selectRole('CLIENT')"
+          >
+            Join as a Customer
+            <span>→</span>
+          </button>
+
+        </div>
+      </article>
+
+      <!-- SUPPLIER CARD -->
+      <article class="role-card">
+
+        <div class="role-image supplier-image"></div>
+
+        <div class="role-content">
+
+          <div class="role-title">
+            <span class="role-number">02</span>
+            <h2>SUPPLIER</h2>
+          </div>
+
+          <h3>I want to sell my products</h3>
+
+          <p>
+            I offer furniture or decoration products
+            and want to showcase my collection to customers.
+          </p>
+
+          <button
+            type="button"
+            class="continue-button"
+            (click)="selectRole('SUPPLIER')"
+          >
+            Join as a Supplier
+            <span>→</span>
+          </button>
+
+        </div>
+      </article>
+
+    </div>
+
+    <!-- BACK TO HOME -->
+<div class="back-link">
+  <a routerLink="/" class="back-home" title="Back to Home" aria-label="Back to Home">
+    ⌂
+  </a>
+</div>
+
+  </section>
+
+</main>

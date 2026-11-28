@@ -1,0 +1,242 @@
+
+<header class="site-header">
+  <div class="container navbar">
+
+    <a href="#" class="brand">
+      <span class="brand-name">Zin Darna</span>
+      <span class="brand-tagline">DESIGN YOUR WAY HOME</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="#" class="active">Home</a>
+      <a href="#catalog">Shop</a>
+      <a href="#inspiration">Inspiration</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-button" aria-label="Search">
+        <span>⌕</span>
+      </button>
+
+      <button class="icon-button" aria-label="Favorites">
+        <span>♡</span>
+      </button>
+
+      <button class="icon-button cart-button" aria-label="Shopping cart">
+        <span>♧</span>
+      </button>
+
+      <span class="nav-divider"></span>
+
+        <ng-container *ngIf="keycloakService.isLoggedIn(); else guestActions">
+      <span class="user-welcome">
+        Hello, {{ keycloakService.getUsername() }}
+      </span>
+
+      <button
+        type="button"
+        class="login-button"
+        (click)="keycloakService.logout()"
+      >
+        Log out
+      </button>
+    </ng-container>
+
+    <ng-template #guestActions>
+    <a
+        href="#"
+        class="login-button"
+        (click)="$event.preventDefault(); keycloakService.login()"
+      >
+        Log in
+      </a>
+
+      <a
+        routerLink="/choose-role"
+        class="signup-button"
+      >
+        Sign up
+      </a>
+    </ng-template>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="container hero-content">
+
+      <div class="hero-copy">
+        <span class="eyebrow">A HOME THAT FEELS LIKE YOU</span>
+
+        <h1>
+          Create a space<br>
+          <span>you love coming home to.</span>
+        </h1>
+
+        <p>
+          Discover furniture, beautiful details and inspiring ideas
+          to make every corner of your home feel special.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#catalog" class="primary-button">
+            Explore the collection
+            <span>→</span>
+          </a>
+
+          <a href="#inspiration" class="secondary-link">
+            Find your inspiration
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <span class="note-line"></span>
+          <span>Thoughtful design. Comfortable living.</span>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper">
+        <img
+          class="hero-image"
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+          alt="Warm and elegant contemporary living room"
+        >
+
+        <div class="image-caption">
+          <span>01 / 03</span>
+          <span>Spaces made for living</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <section class="intro-strip">
+    <div class="container intro-content">
+      <p>Furniture that feels right.</p>
+      <span>Beautiful spaces begin with thoughtful choices.</span>
+      <a href="#catalog">Discover more →</a>
+    </div>
+  </section>
+
+  <!-- PRODUCT CATALOG -->
+  <section class="catalog-section" id="catalog">
+
+    <div class="container">
+
+      <div class="catalog-heading">
+        <div>
+          <span class="eyebrow">DISCOVER OUR COLLECTION</span>
+          <h2>Shop Our Collection</h2>
+          <p>
+            Carefully selected pieces to make your home unique.
+          </p>
+        </div>
+
+        <span class="product-count" *ngIf="!loading && !errorMessage">
+          {{ products.length }} products
+        </span>
+      </div>
+
+      <!-- LOADING -->
+      <div class="catalog-message" *ngIf="loading">
+        <p>Loading our collection...</p>
+      </div>
+
+      <!-- ERROR -->
+      <div class="catalog-message error-message" *ngIf="!loading && errorMessage">
+        <p>{{ errorMessage }}</p>
+      </div>
+
+      <!-- EMPTY CATALOG -->
+      <div
+        class="catalog-message"
+        *ngIf="!loading && !errorMessage && products.length === 0"
+      >
+        <p>No products available at the moment.</p>
+        <span>Our collection will be available soon.</span>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div
+        class="products-grid"
+        *ngIf="!loading && !errorMessage && products.length > 0"
+      >
+
+        <article
+          class="product-card"
+          *ngFor="let product of products"
+          [routerLink]="['/product', product.id]"
+          role="link"
+          tabindex="0"
+        >
+
+          <div class="product-image-wrapper">
+
+            <ng-container *ngIf="product.imageUrls?.length; else productPlaceholder">
+              <img
+                [src]="product.imageUrls[0]"
+                [alt]="product.name"
+                class="product-image"
+              >
+            </ng-container>
+
+            <ng-template #productPlaceholder>
+              <div class="product-placeholder">
+                <span>Zin Darna</span>
+              </div>
+            </ng-template>
+
+            <!-- STATUS: ONLY FOR UNAVAILABLE PRODUCTS -->
+            <span
+              class="unavailable-icon"
+              *ngIf="!product.available"
+              title="Not available"
+              aria-label="Not available"
+            >
+              <span class="status-icon">⊘</span>
+              <span>Not available</span>
+            </span>
+
+          </div>
+
+          <div class="product-info">
+
+            <span class="product-category">
+              {{ product.style || product.material || 'Home collection' }}
+            </span>
+
+            <h3>{{ product.name }}</h3>
+
+            <p class="product-description">
+              {{ product.description }}
+            </p>
+
+            <div class="product-details">
+              <span class="product-price">
+                {{ product.price }} TND
+              </span>
+
+              <span class="product-color" *ngIf="product.color">
+                {{ product.color }}
+              </span>
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>

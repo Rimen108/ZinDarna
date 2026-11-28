@@ -1,0 +1,356 @@
+
+/* ==========================================
+   ZIN DARNA - CHOOSE YOUR ROLE
+   PREMIUM DESIGN
+   ========================================== */
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+:root {
+  --zd-ivory: #F8F6F1;
+  --zd-white: #FFFFFF;
+  --zd-brown: #705747;
+  --zd-dark: #292B2A;
+  --zd-grey: #77736E;
+  --zd-border: #DED8CF;
+  --zd-beige: #EAE2D8;
+}
+
+/* PAGE */
+
+.choose-role-page {
+  min-height: 100vh;
+  background: var(--zd-ivory);
+  color: var(--zd-dark);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+
+.page-header {
+  width: 100%;
+  padding: 24px 7%;
+  border-bottom: 1px solid var(--zd-border);
+  background: var(--zd-white);
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--zd-dark);
+}
+
+.brand-name {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.brand-tagline {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--zd-grey);
+  margin-top: 4px;
+}
+
+/* MAIN SECTION */
+
+.role-section {
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 48px 30px 35px;
+}
+
+/* HEADING */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--zd-brown);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 13px;
+}
+
+.section-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 500;
+  margin: 0 0 12px;
+  color: var(--zd-dark);
+}
+
+.section-heading p {
+  font-size: 14px;
+  color: var(--zd-grey);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ROLE CARDS */
+
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.role-card {
+  background: var(--zd-white);
+  border: 1px solid var(--zd-border);
+  border-radius: 5px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--zd-brown);
+  box-shadow: 0 15px 35px rgba(41, 43, 42, 0.10);
+}
+
+/* CARD IMAGES */
+
+.role-image {
+  width: 100%;
+  height: 235px;
+  background-size: cover;
+  background-position: center;
+  transition: background-size 0.5s ease;
+}
+
+.client-image {
+  background-image:
+    linear-gradient(
+      rgba(30, 25, 20, 0.08),
+      rgba(30, 25, 20, 0.08)
+    ),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85');
+}
+
+.supplier-image {
+  background-image:
+    linear-gradient(
+      rgba(30, 25, 20, 0.08),
+      rgba(30, 25, 20, 0.08)
+    ),
+    url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85');
+}
+
+/* CARD CONTENT */
+
+.role-content {
+  padding: 25px 28px 28px;
+}
+
+/* ROLE TITLE */
+
+.role-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.role-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--zd-beige);
+  color: var(--zd-brown);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.role-title h2 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--zd-brown);
+  margin: 0;
+}
+
+/* ROLE DESCRIPTION TITLE */
+
+.role-content h3 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--zd-dark);
+  margin: 0 0 12px;
+}
+
+/* DESCRIPTION */
+
+.role-content p {
+  font-size: 13px;
+  color: var(--zd-grey);
+  line-height: 1.8;
+  margin: 0 0 23px;
+  min-height: 47px;
+}
+
+/* CONTINUE BUTTON */
+
+.continue-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--zd-brown);
+  border: 1px solid var(--zd-brown);
+  border-radius: 3px;
+  color: var(--zd-white);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.continue-button span {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.continue-button:hover {
+  background: #594332;
+  border-color: #594332;
+}
+
+.continue-button:hover span {
+  transform: translateX(5px);
+}
+
+/* BACK TO HOME ICON */
+
+.back-link {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.back-home {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--zd-border);
+  border-radius: 50%;
+  background: var(--zd-white);
+  color: var(--zd-brown);
+  font-size: 17px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.back-home:hover {
+  background: var(--zd-brown);
+  color: var(--zd-white);
+  border-color: var(--zd-brown);
+  transform: translateY(-3px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .page-header {
+    padding: 18px 6%;
+  }
+
+  .role-section {
+    padding: 35px 20px;
+  }
+
+  .role-cards {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .role-image {
+    height: 220px;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .section-heading h1 {
+    font-size: 29px;
+  }
+
+  .role-content {
+    padding: 22px;
+  }
+
+  .role-title h2 {
+    font-size: 24px;
+  }
+
+  .role-content h3 {
+    font-size: 18px;
+  }
+}
+/* SOFTER BUTTON COLOR */
+
+.continue-button {
+  background: #A58B75;
+  border-color: #A58B75;
+  color: #FFFFFF;
+}
+
+.continue-button:hover {
+  background: #8F755F;
+  border-color: #8F755F;
+}
+
+/* HOME ICON */
+
+.back-home {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #DED8CF;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #705747;
+  font-size: 27px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.back-home:hover {
+  background: #A58B75;
+  color: #FFFFFF;
+  border-color: #A58B75;
+  transform: translateY(-3px);
+}

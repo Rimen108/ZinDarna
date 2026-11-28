@@ -1,0 +1,168 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.profile-page {
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #f8f6f1;
+  font-family: Arial, sans-serif;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 720px;
+  padding: 45px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+
+.profile-heading {
+  text-align: center;
+  margin-bottom: 35px;
+
+  .eyebrow {
+    color: #947d68;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+  }
+
+  h1 {
+    color: #493b32;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 15px 0;
+  }
+
+  p {
+    color: #81776e;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+.account-badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 18px;
+  border-radius: 30px;
+  background: #f0ebe4;
+  color: #705b49;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.form-section {
+  margin-top: 30px;
+
+  h2 {
+    color: #554438;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee8e0;
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+
+  label {
+    color: #55483e;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+  }
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #e5ded5;
+    border-radius: 6px;
+    outline: none;
+    background: #fdfcfb;
+    color: #493b32;
+    font-size: 14px;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: #947d68;
+    }
+
+    &::placeholder {
+      color: #b3aaa1;
+    }
+  }
+}
+
+.submit-button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 6px;
+  background: #705b49;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover:not(:disabled) {
+    background: #554438;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.success-message {
+  color: #287a4b;
+  background: #edf7f0;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.error-message {
+  color: #b42318;
+  background: #fff0ee;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .profile-card {
+    padding: 25px 20px;
+  }
+
+  .profile-heading h1 {
+    font-size: 27px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
