@@ -4,6 +4,7 @@ package com.zindarna.authprofileservice.model;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 @Document(collection = "users")
 public class Profile {
@@ -23,11 +24,20 @@ public class Profile {
     // Type de compte
     private String accountType; // CLIENT ou SUPPLIER
 
-    // Validation fournisseur
+    // Informations spécifiques au fournisseur
+    @Field(write = Field.Write.NON_NULL)
     private String supplierStatus; // PENDING, APPROVED, REJECTED
+
+    @Field(write = Field.Write.NON_NULL)
     private String companyName;
+
+    @Field(write = Field.Write.NON_NULL)
     private String businessId;
+
+    @Field(write = Field.Write.NON_NULL)
     private String businessAddress;
+
+    @Field(write = Field.Write.NON_NULL)
     private String rejectionReason;
 
     public Profile() {
